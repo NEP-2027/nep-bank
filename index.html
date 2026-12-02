@@ -371,21 +371,22 @@ body.m3 input[type=checkbox]{accent-color:var(--m-primary)}
 .pcgrid figcaption b{color:var(--ink)}
 .pcact{display:flex;flex-direction:column;gap:6px}
 .pcact .btn{width:100%;margin:0;padding-inline:8px;font-size:13px}
-.pc{--k:#1A1A1A;width:100%;max-width:100%;aspect-ratio:2/3;container-type:inline-size;position:relative;display:flex;flex-direction:column;background:var(--c);border:1px solid #666666;overflow:hidden;font-family:'Bahnschrift','Barlow Condensed','Arial Narrow',sans-serif;font-stretch:condensed;color:var(--k);letter-spacing:0;text-transform:none}
-.pcb{flex:none;height:19.7cqw;background:var(--b);border-bottom:1px solid #666666;display:flex;align-items:center;justify-content:space-between;padding:0 7cqw;color:var(--gi);font-weight:600;font-size:9cqw;line-height:1}
-.pcc{position:absolute;top:25.2cqw;left:7.5cqw;color:#FFFFFF;font-weight:600;font-size:8.6cqw;line-height:1}
-.pcp{margin-top:10.5cqw;text-align:center;font-weight:700;font-size:16cqw;line-height:1;font-variant-numeric:tabular-nums}
-.pcn{margin-top:7.5cqw;text-align:center;color:#FFFFFF;font-weight:700;font-size:15cqw;line-height:1;text-transform:uppercase;padding:0 3cqw;white-space:nowrap}
-.pcn.long{font-size:11.5cqw}
-.pcr{margin-top:10cqw;text-align:center;font-size:5.9cqw;line-height:1.36;font-variant-numeric:tabular-nums}
-.pcr .pole{font-weight:700;letter-spacing:.5em;margin-right:-.5em}
-.pcr .syn{font-weight:700}
-.pcr .st{margin-top:2.6cqw;font-weight:300;letter-spacing:.06em}
-.pcr .hl{background:rgba(255,255,255,.55);border-radius:2cqw;font-weight:700;margin-inline:6cqw}
-.pcd{margin-top:auto;padding-bottom:12.5cqw;text-align:center;color:#FFFFFF;font-weight:700;font-size:5.6cqw;line-height:1;text-transform:uppercase}
-.pc.pcu{background:#808080;color:#99FFFF}
-.pcu .u1,.pcu .u2,.pcu .u3{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;font-weight:700;line-height:1;text-transform:uppercase}
-.pcu .u1{top:31cqw;font-size:16cqw}.pcu .u2{top:75cqw;font-size:16.8cqw}.pcu .u3{top:118cqw;font-size:12.5cqw;line-height:1.04}
+.pc{--k:#000;width:100%;max-width:100%;aspect-ratio:3945.59/6017.02;container-type:inline-size;position:relative;overflow:hidden;border-radius:8.17% / 5.36%;background:linear-gradient(var(--c) 0 50%,var(--b) 50% 100%);font-family:'Bahnschrift','Barlow Semi Condensed','Barlow',sans-serif;font-stretch:semi-condensed;color:var(--k);letter-spacing:0;text-transform:none;line-height:1;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.pc>*{position:absolute;margin:0;white-space:nowrap}
+.pcc{left:11.2cqw;top:16.45cqw;transform:translateY(-50%);color:#FFF;font-weight:700;font-size:11.6cqw;letter-spacing:-.01em}
+.pcc.w{font-size:9.6cqw;left:9cqw}
+.pcp{left:50%;top:17.7cqw;transform:translate(-50%,-50%);font-weight:700;font-size:15.8cqw}
+.pcn{left:50%;top:39.25cqw;transform:translate(-50%,-50%);color:#FFF;font-weight:700;font-size:min(16.4cqw,calc(150cqw / var(--nl,6)));text-transform:uppercase}
+.pcd{left:50%;top:60.7cqw;transform:translate(-50%,-50%);color:#FFF;font-weight:600;font-size:7.3cqw;letter-spacing:.1em;text-transform:uppercase}
+.pcr{left:50%;transform:translateX(-50%);width:max-content;min-width:41cqw;top:89.6cqw;font-size:6.4cqw}
+.pcr>div{display:flex;justify-content:space-between;gap:2cqw;align-items:baseline;height:8.1cqw;padding-inline:.8cqw;margin-inline:-.8cqw;border-radius:1.6cqw}
+.pcr .pole,.pcr .syn{font-weight:700;font-size:6.9cqw}
+.pcr .pole{height:8.4cqw}
+.pcr .syn{margin-bottom:1.9cqw}
+.pcr .st{font-weight:400;font-size:5.9cqw}
+.pcr .st span:first-child{letter-spacing:.09em}
+.pcr .td span:first-child{letter-spacing:0;font-stretch:condensed}
+.pcr .hl{background:rgba(255,255,255,.6)}
 .gl{margin-top:12px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
 .glh{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--b);color:var(--gi);padding:7px 10px;border-left:6px solid var(--c);font-size:13px}
 .glh b{font-size:15px;letter-spacing:.04em;text-transform:uppercase}
@@ -553,7 +554,7 @@ svg.ms.brand{fill:currentColor}
 .ntv{display:flex;justify-content:center;align-items:flex-end;margin:4px 0 12px;min-height:60px}
 .ntv .ntcard{width:96px;animation:ntcard .45s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(.12s + var(--i)*.08s)}
 .ntv.fan .ntcard{width:74px;margin:0 -9px;transform:rotate(var(--r));transform-origin:50% 120%}
-.ntv .pc{border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.ntv .pc{box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .ntemo{font-size:68px;line-height:1.1;margin:2px 0 8px;animation:ntcard .5s cubic-bezier(.2,1.5,.4,1) .1s both}
 .ntw{display:flex;gap:8px;justify-content:center;align-items:center;font-weight:600;font-size:15px}
 .ntw .spr{width:26px}
@@ -767,7 +768,7 @@ function dieHtml(d){const P={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6
   return `<span class="die" role="img" aria-label="Кубик: ${d}">${[...Array(9)].map((_,k)=>`<i class="${P.includes(k)?(d===1?'r':''):'o'}"></i>`).join('')}</span>`}
 const DEFSET={posOn:true,startUsd:10,fxMode:'cell',fxMinutes:5,passStart:250,loanRate:10,taxBase:50,taxPct:3,sharePct:3,shareLimit:10,idxOn:true,idxStep:50,idxEvery:5,sellBuildPct:50,sellSharePct:50};
 const VERSION='2.1';
-const BUILD='20261202-161350';
+const BUILD='20261202-170019';
 const ICONS={account_balance_wallet:'M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z',
 storefront:'M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z',
 trending_up:'M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z',
@@ -1229,23 +1230,18 @@ function fullUtil(st,c){const o=c&&st.own[c.id];return !!o&&c.type==='utility'&&
 function rentNow(st,c){const o=st.own[c.id];if(!o)return null;if(c.type==='utility')return fullUtil(st,c)?{amount:c.rent.syndicate,label:'синдикат'}:{amount:c.rent.field,label:'поле'};
   const lv=o.level;if(lv>c.maxStores)return {amount:c.rent.tradeHouse,label:'торговый дом'};if(lv>0)return {amount:c.rent.stores[lv-1],label:`${lv} ${lv===1?'магазин':'магазина'}`};
   return fullSyn(st,c)?{amount:c.rent.syndicate,label:'синдикат'}:{amount:c.rent.field,label:'поле'}}
-function pcCard(c,o,full){const g=c.type==='patent'?GRP(c.group):null;
-  if(c.type==='utility'){const u=UG,lv0=!!o;return `<div class="pc" style="--c:${u.color};--b:${u.band};--gi:${u.ink}" role="img" aria-label="${esc(c.name)}, ${esc(u.name)}, цена ${c.price}">
-  <div class="pcb">${[...u.name.toUpperCase()].map(ch=>`<span>${esc(ch)}</span>`).join('')}</div>
-  <span class="pcc">${c.code.replace('-','‑')}</span><div class="pcp">${c.price}</div>
-  <div class="pcn${c.name.length>8?' long':''}">${esc(c.name)}</div>
-  <div class="pcr"><div class="pole${lv0&&!full?' hl':''}">ПОЛЕ ${c.rent.field}</div><div class="syn${lv0&&full?' hl':''}">СИНДИКАТ ${c.rent.syndicate}</div>
-  <div class="st"><div>магазинов нет</div><div>акций нет</div></div></div>
-  <div class="pcd">Не развивается</div></div>`}
-  if(!g)return '';
-  const lv=o?o.level:0;
-  return `<div class="pc" style="--c:${g.color};--b:${g.band};--gi:${g.ink}" role="img" aria-label="${esc(c.name)}, ${esc(g.name)}, цена ${c.price}">
-  <div class="pcb">${[...g.name.toUpperCase()].filter(ch=>ch!==' ').map(ch=>`<span>${esc(ch)}</span>`).join('')}</div>
-  <span class="pcc">${c.code.replace('-','‑')}</span><div class="pcp">${c.price}</div>
-  <div class="pcn${c.name.length>8?' long':''}">${esc(c.name)}</div>
-  <div class="pcr"><div class="pole${o&&lv===0&&!full?' hl':''}">ПОЛЕ ${c.rent.field}</div><div class="syn${o&&lv===0&&full?' hl':''}">СИНДИКАТ ${c.rent.syndicate}</div>
-  <div class="st">${c.rent.stores.map((v,i)=>`<div class="${lv===i+1?'hl':''}">${i+1} ${i?'магазина':'магазин'} ${v}</div>`).join('')}<div class="${lv>c.maxStores?'hl':''}">Торговый дом ${c.rent.tradeHouse}</div></div></div>
-  <div class="pcd">Развитие ${c.develop}</div></div>`}
+const PCSP=t=>[...String(t)].map(ch=>`<span>${esc(ch)}</span>`).join('');
+function pcBody(c,colors,devTxt,stores,hl){const S=['1 магазин','2 магазина','3 магазина'];
+  return `<div class="pc" style="--c:${colors.color};--b:${colors.band};--nl:${[...c.name].length}" role="img" aria-label="${esc(c.name)}, цена ${c.price}">
+  <span class="pcc${c.code.length>3?' w':''}">${c.code.replace('-','‑')}</span><span class="pcp">${c.price}</span><span class="pcn">${esc(c.name)}</span><span class="pcd">Развитие / акция ${devTxt}</span>
+  <div class="pcr"><div class="pole${hl==='f'?' hl':''}">${PCSP('ПОЛЕ')}<span></span>${PCSP(c.rent.field)}</div><div class="syn${hl==='s'?' hl':''}"><span>СИНДИКАТ</span><span>${c.rent.syndicate}</span></div>
+  ${S.map((l,i)=>`<div class="st${hl===i+1?' hl':''}"><span>${l}</span><span>${stores[i]??'-'}</span></div>`).join('')}<div class="st td${hl==='t'?' hl':''}"><span>Торговый дом</span><span>${stores.td??'-'}</span></div></div></div>`}
+function pcCard(c,o,full){
+  if(c.type==='utility'){const hl=o?(full?'s':'f'):'';return pcBody(c,UG,'-',{},hl)}
+  const g=c.type==='patent'?GRP(c.group):null;if(!g)return '';
+  const lv=o?o.level:0,st=c.rent.stores.slice();st.td=c.rent.tradeHouse;
+  const hl=!o?'':lv>c.maxStores?'t':lv>0?lv:full?'s':'f';
+  return pcBody(c,g,c.develop,st,hl)}
 function ownerTag(st,id){const o=st.own[id];if(!o)return '<span class="muted small">в банке</span>';const p=pById(o.pid);return `<span class="own">${p?spr(p):''}${esc(who(o.pid))}</span>`}
 let rentSel=null,patQ='',ptSel=null,ptTo=null;
 function vPat(){const me=pById(meId()),st=state(),s=S(),mine=me?Object.keys(st.own).filter(id=>st.own[id].pid===me.id):[];
