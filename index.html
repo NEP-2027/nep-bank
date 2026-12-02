@@ -757,7 +757,7 @@ function dieHtml(d){const P={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6
   return `<span class="die" role="img" aria-label="Кубик: ${d}">${[...Array(9)].map((_,k)=>`<i class="${P.includes(k)?(d===1?'r':''):'o'}"></i>`).join('')}</span>`}
 const DEFSET={posOn:true,startUsd:10,fxMode:'cell',fxMinutes:5,passStart:250,loanRate:10,taxBase:50,taxPct:3,sharePct:3,shareLimit:10,idxOn:true,idxStep:50,idxEvery:5,sellBuildPct:50,sellSharePct:50};
 const VERSION='2.1';
-const BUILD='20261202-180011';
+const BUILD='20261203-025804';
 const ICONS={account_balance_wallet:'M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z',
 storefront:'M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z',
 trending_up:'M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z',
@@ -1224,7 +1224,7 @@ const PCF="'Bahnschrift','Barlow Semi Condensed','Barlow',sans-serif";
 const PCM={c:null,get(){if(this.c)return this.c;let ctx=null;try{ctx=document.createElement('canvas').getContext('2d')}catch(_){}
   const m=(w,t,ls)=>{if(!ctx)return null;ctx.font=`${w} 100px ${PCF}`;try{ctx.fontStretch='semi-condensed'}catch(_){}try{ctx.letterSpacing=(ls||0)+'px'}catch(_){}const r=ctx.measureText(t);return {w:(r.actualBoundingBoxLeft||0)+(r.actualBoundingBoxRight||r.width),a:r.actualBoundingBoxAscent}};
   const cap=w=>{const r=m(w,'Н');return r&&r.a>30&&r.a<95?r.a/100:.7};
-  const T={code:[700,0,'2-1',125],price:[700,0,'70',129.8],name:[700,0,'БУРГЕР',444.2],dev:[600,10,'РАЗВИТИЕ / АКЦИЯ 75',711.6],pole:[700,0,'П',33.6],syn:[700,0,'СИНДИКАТ',328.8],sval:[700,0,'140',93.3],num:[400,0,'2',25],word:[400,12,'магазина',254],val:[400,0,'190',95.2],td:[400,0,'Торговый дом',344.2]};
+  const T={code:[700,0,'2-1',125.6],price:[700,0,'70',130.1],name:[700,0,'БУРГЕР',445.2],dev:[600,10,'РАЗВИТИЕ / АКЦИЯ 75',712.8],pole:[700,0,'П',33.4],syn:[700,0,'СИНДИКАТ',329.1],sval:[700,0,'140',93.7],num:[400,0,'2',25],word:[400,12,'магазина',254],val:[400,0,'190',95],td:[400,0,'Торговый дом',344.2]};
   const C={m,k:{},cap:{700:cap(700),600:cap(600),400:cap(400)}};
   for(const k in T){const [w,ls,ref,tg]=T[k],r=m(w,ref,ls);C.k[k]=r&&r.w>0?tg/(r.w):null}
   if(document.fonts&&document.fonts.status!=='loaded')return C;return this.c=C}};
@@ -1236,20 +1236,20 @@ function pcSvg(c,colors,devTxt,stores,hl){const M=PCM.get(),e=s=>String(s).repla
     return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-weight="${w}" font-size="${fs(cap,w)}"${ls?` letter-spacing="${(ls/100*cap/M.cap[w]).toFixed(2)}"`:''}${len}${extra}>${e(str)}</text>`};
   const red='#A8001A',H=(on)=>on?` fill="${red}"`:'';
   const tri=(x,y)=>`<polygon points="${x-80},${y-49} ${x-80},${y-7} ${x-44},${y-28}" fill="${red}"/>`;
-  const S=['магазин','магазина','магазина'],Y=[1133.1,1226,1319.8];
+  const S=['магазин','магазина','магазина'],Y=[1127.5,1220.6,1313.8];
   let rows='';
   // ПОЛЕ: буквы на местах образца, цифры прижаты вправо с шагом 73
   const pf=String(c.rent.field),onF=hl==='f';
-  const P3=pf.length>2,LX=P3?[270,340,410,480]:[270,350,427,511],DP=P3?64:73;
-  ['П','О','Л','Е'].forEach((ch,i)=>rows+=T('pole',700,0,ch,LX[i],916,'start',55,H(onF)));
-  [...pf].reverse().forEach((d,i)=>rows+=T('pole',700,0,d,730-DP*i,916,'end',55,H(onF)));
-  if(onF)rows+=tri(270,916);
-  const onS=hl==='s';rows+=T('syn',700,0,'СИНДИКАТ',270,1008.8,'start',55.7,H(onS))+T('sval',700,0,c.rent.syndicate,729.8,1008.8,'end',55.7,H(onS));if(onS)rows+=tri(270,1008.8);
-  S.forEach((wd,i)=>{const on=hl===i+1,w=on?700:400;rows+=T('num',w,0,i+1,265.4,Y[i],'start',55.8,H(on))+T('word',w,12,wd,i?340.4:336.5,Y[i],'start',55.8,H(on),0,i?253.8:252)+T('val',w,0,stores[i]??'-',736.5,Y[i],'end',55.8,H(on));if(on)rows+=tri(265.4,Y[i])});
-  const onT=hl==='t',wt=onT?700:400,tv=String(stores.td??'-'),tr=M.k.val&&M.m(wt,tv,0),tw=tr?tr.w*M.k.val:95;rows+=T('td',wt,0,'Торговый дом',263.5,1413.1,'start',55.8,H(onT),0,Math.min(344.2,736.5-tw-30-263.5))+T('val',wt,0,stores.td??'-',736.5,1413.1,'end',55.8,H(onT));if(onT)rows+=tri(263.5,1413.1);
+  const P3=pf.length>2,LX=P3?[270.5,340,410,480]:[270.5,349.6,426.8,510.1],DP=P3?64:72.9;
+  ['П','О','Л','Е'].forEach((ch,i)=>rows+=T('pole',700,0,ch,LX[i],915.5,'start',55.1,H(onF)));
+  [...pf].reverse().forEach((d,i)=>rows+=T('pole',700,0,d,730.1-DP*i,915.5,'end',55.1,H(onF)));
+  if(onF)rows+=tri(270.5,915.5);
+  const onS=hl==='s';rows+=T('syn',700,0,'СИНДИКАТ',269.9,1008.7,'start',55.1,H(onS))+T('sval',700,0,c.rent.syndicate,730.1,1008.7,'end',55.1,H(onS));if(onS)rows+=tri(269.9,1008.7);
+  S.forEach((wd,i)=>{const on=hl===i+1,w=on?700:400;rows+=T('num',w,0,i+1,i?266.1:264.9,Y[i],'start',55.1,H(on))+T('word',w,12,wd,i?340.6:336.1,Y[i],'start',55.1,H(on),0,i?253.6:252.2)+T('val',w,0,stores[i]??'-',736.6,Y[i],'end',55.1,H(on));if(on)rows+=tri(264.9,Y[i])});
+  const onT=hl==='t',wt=onT?700:400,tv=String(stores.td??'-'),tr=M.k.val&&M.m(wt,tv,0),tw=tr?tr.w*M.k.val:95;rows+=T('td',wt,0,'Торговый дом',263.4,1406.9,'start',55.1,H(onT),0,Math.min(344.2,736.6-tw-30-263.4))+T('val',wt,0,stores.td??'-',736.6,1406.9,'end',55.1,H(onT));if(onT)rows+=tri(263.4,1406.9);
   return `<svg class="pc" viewBox="0 0 1000 1525" role="img" aria-label="${e(c.name)}, цена ${c.price}"><rect width="1000" height="1525" fill="${colors.band}"/><rect width="1000" height="762.5" fill="${colors.color}"/>
-  <g fill="#FFF">${T('code',700,0,c.code.replace('-','‑'),112.5,205.8,'start',82.7)}${T('name',700,0,c.name.toUpperCase(),500,455.6,'middle',110.6,'',860)}${T('dev',600,10,('Развитие / акция '+devTxt).toUpperCase(),500,636.5,'middle',60.5,'',900)}</g>
-  <g fill="#000">${T('price',700,0,c.price,500.5,233.7,'middle',113.5)}${rows}</g></svg>`}
+  <g fill="#FFF">${T('code',700,0,c.code.replace('-','‑'),112,206.3,'start',83.5)}${T('name',700,0,c.name.toUpperCase(),500,453.8,'middle',110.2,'',860)}${T('dev',600,10,('Развитие / акция '+devTxt).toUpperCase(),500,636.4,'middle',60.2,'',900)}</g>
+  <g fill="#000">${T('price',700,0,c.price,500.6,232.2,'middle',110.2)}${rows}</g></svg>`}
 function pcBody(c,colors,devTxt,stores,hl){return pcSvg(c,colors,devTxt,stores,hl)}
 function pcCard(c,o,full){
   if(c.type==='utility'){const hl=o?(full?'s':'f'):'';return pcBody(c,UG,'-',{},hl)}
