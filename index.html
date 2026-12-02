@@ -376,17 +376,21 @@ body.m3 input[type=checkbox]{accent-color:var(--m-primary)}
 .pcc{left:11.2cqw;top:16.45cqw;transform:translateY(-50%);color:#FFF;font-weight:700;font-size:11.6cqw;letter-spacing:-.01em}
 .pcc.w{font-size:9.6cqw;left:9cqw}
 .pcp{left:50%;top:17.7cqw;transform:translate(-50%,-50%);font-weight:700;font-size:15.8cqw}
-.pcn{left:50%;top:39.25cqw;transform:translate(-50%,-50%);color:#FFF;font-weight:700;font-size:min(16.4cqw,calc(150cqw / var(--nl,6)));text-transform:uppercase}
-.pcd{left:50%;top:60.7cqw;transform:translate(-50%,-50%);color:#FFF;font-weight:600;font-size:7.3cqw;letter-spacing:.1em;text-transform:uppercase}
-.pcr{left:50%;transform:translateX(-50%);width:max-content;min-width:41cqw;top:89.6cqw;font-size:6.4cqw}
-.pcr>div{display:flex;justify-content:space-between;gap:2cqw;align-items:baseline;height:8.1cqw;padding-inline:.8cqw;margin-inline:-.8cqw;border-radius:1.6cqw}
-.pcr .pole,.pcr .syn{font-weight:700;font-size:6.9cqw}
-.pcr .pole{height:8.4cqw}
-.pcr .syn{margin-bottom:1.9cqw}
-.pcr .st{font-weight:400;font-size:5.9cqw}
-.pcr .st span:first-child{letter-spacing:.09em}
+.pcn{left:50%;top:39.9cqw;transform:translate(-50%,-50%);color:#FFF;font-weight:700;font-size:min(16.4cqw,calc(150cqw / var(--nl,6)));text-transform:uppercase}
+.pcd{left:50%;top:61cqw;transform:translate(-50%,-50%);color:#FFF;font-weight:600;font-size:8.1cqw;letter-spacing:.1em;text-transform:uppercase}
+.pcr{left:50%;transform:translateX(-50%);width:max-content;min-width:46cqw;top:84.3cqw;font-size:7cqw}
+.pcr>div{display:flex;justify-content:space-between;gap:2cqw;align-items:baseline;height:9.2cqw;padding-inline:.8cqw;margin-inline:-.8cqw;border-radius:1.6cqw}
+.pcr .pole,.pcr .syn{font-weight:700;font-size:7.6cqw}
+.pcr .pole{height:9.6cqw}
+.pcr .syn{margin-bottom:4.4cqw}
+.pcr .td{margin-top:.8cqw}
+.pcr .st{font-weight:400;font-size:6.7cqw}
+.pcr .st span:first-child{letter-spacing:.11em}
 .pcr .td span:first-child{letter-spacing:0;font-stretch:condensed}
-.pcr .hl{background:rgba(255,255,255,.6)}
+.pcr .hl,.pcr .hl span{color:#A8001A;font-weight:700}
+.pcr .hl>span:first-child{position:relative}
+.pcr .hl>span:first-child::before{content:"";position:absolute;left:-8cqw;top:45%;transform:translateY(-50%);width:0;height:0;border-left:3.6cqw solid #A8001A;border-top:2.1cqw solid transparent;border-bottom:2.1cqw solid transparent}
+.pcr .st.hl span:first-child{letter-spacing:.06em}
 .gl{margin-top:12px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
 .glh{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--b);color:var(--gi);padding:7px 10px;border-left:6px solid var(--c);font-size:13px}
 .glh b{font-size:15px;letter-spacing:.04em;text-transform:uppercase}
@@ -720,6 +724,9 @@ body:not(.m3) nav.bar svg.ms{display:none}
 .rulesbtn.on{outline:2px solid currentColor}
 .rules ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
 @media (prefers-reduced-motion:reduce){.turn.me{animation:none}}
+
+/* кнопки и обводки: текст строго по центру по вертикали и горизонтали */
+#app button,#app .btn,header button{align-content:center;text-align:center;text-box:trim-both cap alphabetic}
 </style>
 </head>
 <body>
@@ -768,7 +775,7 @@ function dieHtml(d){const P={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6
   return `<span class="die" role="img" aria-label="Кубик: ${d}">${[...Array(9)].map((_,k)=>`<i class="${P.includes(k)?(d===1?'r':''):'o'}"></i>`).join('')}</span>`}
 const DEFSET={posOn:true,startUsd:10,fxMode:'cell',fxMinutes:5,passStart:250,loanRate:10,taxBase:50,taxPct:3,sharePct:3,shareLimit:10,idxOn:true,idxStep:50,idxEvery:5,sellBuildPct:50,sellSharePct:50};
 const VERSION='2.1';
-const BUILD='20261202-170019';
+const BUILD='20261202-175031';
 const ICONS={account_balance_wallet:'M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z',
 storefront:'M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z',
 trending_up:'M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z',
